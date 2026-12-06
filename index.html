@@ -3,192 +3,530 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="بحرأمة للحلول التقنية والأمن السيبراني — البرمجة وتطوير المواقع والتطبيقات والتصميم والخدمات التقنية.">
-  <meta name="theme-color" content="#061b4d">
+  <meta name="description" content="بحرأمة للحلول التقنية والأمن السيبراني. البرمجة وتطوير المواقع والتطبيقات والتصميم والخدمات التقنية.">
+  <meta name="theme-color" content="#071b3d">
   <title>بحرأمة | للحلول التقنية والأمن السيبراني</title>
+
   <style>
     :root {
-      --navy: #061b4d;
-      --blue: #0879d8;
-      --gold: #f5c342;
-      --ink: #14213d;
+      --navy: #071b3d;
+      --blue: #1265a8;
+      --gold: #e9b949;
       --paper: #f5f1e8;
-      --white: #fff;
+      --white: #ffffff;
+      --ink: #18263b;
+      --muted: #64748b;
+      --border: #e5e7eb;
     }
+
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 85px;
+    }
+
     body {
       margin: 0;
       font-family: Tahoma, Arial, sans-serif;
-      color: var(--ink);
       background: var(--paper);
-      line-height: 1.8;
+      color: var(--ink);
+      line-height: 1.9;
     }
-    a { color: inherit; text-decoration: none; }
-    .topbar {
+
+    a { text-decoration: none; color: inherit; }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: auto;
+    }
+
+    .header {
       background: var(--navy);
       color: white;
-      padding: 13px 5%;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 4px 18px #0002;
+    }
+
+    .nav {
+      min-height: 72px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding: 10px 0;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--gold);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
       flex-wrap: wrap;
     }
-    .brand { font-size: 1.5rem; font-weight: 800; color: var(--gold); }
-    nav { display: flex; gap: 18px; flex-wrap: wrap; }
-    nav a { color: white; font-size: .95rem; }
-    nav a:hover { color: var(--gold); }
+
+    .nav-links a {
+      color: white;
+      font-size: .95rem;
+      transition: .2s;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
     .hero {
       color: white;
       text-align: center;
-      padding: 64px 6% 58px;
-      background: radial-gradient(circle at 80% 20%, #168fe8 0, transparent 30%),
-                  linear-gradient(135deg, #06143b, #0756a5 60%, #031638);
+      padding: 90px 5% 80px;
+      background:
+        radial-gradient(circle at 15% 15%, #1b83cb66, transparent 30%),
+        radial-gradient(circle at 85% 80%, #e9b94922, transparent 28%),
+        linear-gradient(135deg, #06142e, #0b3769 65%, #06142e);
     }
-    .hero h1 { margin: 0 0 8px; font-size: clamp(2.2rem, 6vw, 4rem); }
-    .hero .tagline { color: var(--gold); font-weight: bold; font-size: clamp(1.1rem, 3vw, 1.6rem); }
-    .hero p { max-width: 760px; margin: 14px auto 24px; font-size: 1.08rem; }
-    .button {
-      display: inline-block; padding: 11px 24px; margin: 5px;
-      border-radius: 28px; background: var(--gold); color: #17213a;
+
+    .hero-label {
+      display: inline-block;
+      border: 1px solid #ffffff55;
+      border-radius: 30px;
+      padding: 5px 18px;
+      color: var(--gold);
+      margin-bottom: 15px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 8vw, 5rem);
+      margin: 0;
+      line-height: 1.4;
+    }
+
+    .hero h2 {
+      color: var(--gold);
+      font-size: clamp(1.2rem, 3vw, 1.8rem);
+      margin: 5px 0 15px;
+    }
+
+    .hero p {
+      max-width: 720px;
+      margin: 15px auto 28px;
+      font-size: 1.08rem;
+      color: #e8eef8;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 11px 25px;
+      border-radius: 30px;
       font-weight: bold;
+      transition: .2s;
     }
-    .button.secondary { background: transparent; border: 1px solid white; color: white; }
-    .wrap { width: min(1120px, 92%); margin: auto; }
-    .poster { padding: 30px 0 12px; text-align: center; }
+
+    .btn:hover { transform: translateY(-3px); }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--navy);
+    }
+
+    .btn-outline {
+      border: 1px solid white;
+      color: white;
+    }
+
+    .poster {
+      padding: 38px 0 15px;
+      text-align: center;
+    }
+
     .poster img {
-      display: block; width: 100%; max-width: 900px; height: auto;
-      margin: auto; border-radius: 18px;
-      box-shadow: 0 12px 35px #102b5530;
+      display: block;
+      width: 100%;
+      max-width: 900px;
+      height: auto;
+      margin: auto;
+      border-radius: 20px;
+      box-shadow: 0 12px 35px #102b5525;
     }
-    section.content { padding: 44px 0; }
-    .section-title { text-align: center; color: var(--navy); margin: 0 0 25px; font-size: 2rem; }
-    .grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
+
+    .section {
+      padding: 65px 0;
     }
-    .card {
-      background: white; border-radius: 16px; padding: 20px;
-      border: 1px solid #e5e8ef; box-shadow: 0 5px 18px #12264a0c;
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 35px;
     }
-    .card h3 { margin: 0 0 8px; color: #0756a5; font-size: 1.2rem; }
-    .card ul { margin: 0; padding-right: 20px; }
-    .why {
-      background: linear-gradient(135deg, #071b4a, #0b5eaa);
-      color: white; border-radius: 20px; padding: 28px;
+
+    .section-heading h2 {
+      color: var(--navy);
+      font-size: 2rem;
+      margin: 0 0 8px;
     }
-    .why h2 { color: var(--gold); margin-top: 0; }
-    .why li { margin: 5px 0; }
-    .contact { text-align: center; }
+
+    .section-heading p {
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
+    }
+
+    .service-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 5px 20px #15233b09;
+      transition: .25s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 28px #15233b16;
+      border-color: #d7b45c;
+    }
+
+    .service-icon {
+      width: 52px;
+      height: 52px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: #f7efd9;
+      font-size: 1.6rem;
+      margin-bottom: 12px;
+    }
+
+    .service-card h3 {
+      color: var(--blue);
+      margin: 0 0 10px;
+      font-size: 1.2rem;
+    }
+
+    .service-card ul {
+      margin: 0;
+      padding-right: 20px;
+      color: #45546a;
+    }
+
+    .service-card li { margin: 5px 0; }
+
+    .about-box {
+      background: linear-gradient(135deg, #071b3d, #10558e);
+      color: white;
+      border-radius: 24px;
+      padding: 35px;
+      box-shadow: 0 12px 30px #071b3d20;
+    }
+
+    .about-box h2 {
+      color: var(--gold);
+      margin-top: 0;
+      font-size: 1.8rem;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 15px;
+      margin-top: 22px;
+    }
+
+    .about-item {
+      background: #ffffff12;
+      border: 1px solid #ffffff20;
+      border-radius: 14px;
+      padding: 15px;
+    }
+
+    .privacy-box {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+    }
+
+    .privacy-box h2 {
+      color: var(--navy);
+      margin-top: 0;
+    }
+
+    .privacy-box ul {
+      padding-right: 22px;
+      margin-bottom: 0;
+    }
+
+    .contact-section {
+      background: #eae5d9;
+    }
+
     .contact-box {
-      display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;
-      margin-top: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 15px;
+      margin-top: 25px;
     }
+
     .contact-item {
-      background: white; border: 1px solid #e1e5ee; border-radius: 14px;
-      padding: 14px 20px; min-width: min(100%, 260px); font-weight: bold;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 17px;
+      text-align: center;
+      font-weight: bold;
+      transition: .2s;
+      overflow-wrap: anywhere;
     }
+
+    .contact-item:hover {
+      border-color: var(--gold);
+      transform: translateY(-3px);
+    }
+
+    .slogan {
+      text-align: center;
+      padding: 35px 15px;
+      color: var(--navy);
+    }
+
+    .slogan p {
+      font-size: 1.25rem;
+      font-weight: bold;
+      color: var(--blue);
+    }
+
     footer {
-      text-align: center; color: white; background: #041333;
-      padding: 22px 5%; margin-top: 35px;
+      background: #041126;
+      color: #e5eaf2;
+      text-align: center;
+      padding: 28px 15px;
     }
-    footer strong { color: var(--gold); }
-    @media (max-width: 600px) {
-      .topbar { justify-content: center; }
-      nav { justify-content: center; gap: 12px; }
-      .hero { padding-top: 44px; }
+
+    footer strong {
+      color: var(--gold);
+      font-size: 1.4rem;
+    }
+
+    footer p { margin: 8px 0; }
+
+    .footer-services {
+      color: #c5d2e5;
+      font-size: .9rem;
+    }
+
+    @media (max-width: 650px) {
+      .nav { justify-content: center; }
+      .nav-links { justify-content: center; gap: 12px; }
+      .hero { padding: 60px 5%; }
+      .about-box { padding: 23px; }
+      .section { padding: 48px 0; }
     }
   </style>
 </head>
+
 <body>
-  <header class="topbar">
-    <a class="brand" href="#">بحرأمة</a>
-    <nav aria-label="القائمة الرئيسية">
+
+<header class="header">
+  <div class="container nav">
+    <a class="logo" href="#">بحرأمة</a>
+    <nav class="nav-links" aria-label="القائمة الرئيسية">
+      <a href="#home">الرئيسية</a>
       <a href="#services">خدماتنا</a>
-      <a href="#about">لماذا بحرأمة؟</a>
+      <a href="#about">من نحن</a>
+      <a href="#privacy">الحماية</a>
       <a href="#contact">اتصل بنا</a>
     </nav>
-  </header>
+  </div>
+</header>
 
-  <main>
-    <section class="hero">
-      <h1>بحرأمة</h1>
-      <div class="tagline">للحلول التقنية والأمن السيبراني</div>
-      <p>فكرتك… نحولها إلى واقع رقمي آمن. البرمجة والتطوير والتصميم وخدمات تقنية متنوعة في مكان واحد.</p>
-      <a class="button" href="#contact">اطلب خدمة</a>
-      <a class="button secondary" href="#services">اكتشف خدماتنا</a>
-    </section>
+<main>
 
-    <div class="poster wrap">
-      <img src="assets/bahramah-ad.jpg" alt="إعلان بحرأمة للحلول التقنية والأمن السيبراني">
+  <section class="hero" id="home">
+    <div class="hero-label">الحلول التقنية والأمن السيبراني</div>
+    <h1>بحرأمة</h1>
+    <h2>نحو مستقبل رقمي أفضل</h2>
+    <p>
+      فكرتك… نحولها إلى واقع رقمي آمن.
+      البرمجة والتطوير والتصميم وخدمات تقنية متنوعة في مكان واحد.
+    </p>
+    <div class="buttons">
+      <a class="btn btn-gold" href="#contact">اطلب خدمة</a>
+      <a class="btn btn-outline" href="#services">اكتشف خدماتنا</a>
+    </div>
+  </section>
+
+  <div class="poster container">
+    <img src="assets/bahramah-ad.jpg"
+         alt="إعلان بحرأمة للحلول التقنية والأمن السيبراني">
+  </div>
+
+  <section class="section container" id="services">
+    <div class="section-heading">
+      <h2>خدماتنا</h2>
+      <p>مجموعة من الحلول التقنية لتلبية احتياجاتك</p>
     </div>
 
-    <section class="content wrap" id="services">
-      <h2 class="section-title">خدماتنا</h2>
-      <div class="grid">
-        <article class="card">
-          <h3>تصميم الجرافيك</h3>
-          <ul><li>تصميم الشعارات والبوسترات</li><li>تصميم الهويات البصرية</li><li>تصميم الشهادات</li></ul>
-        </article>
-        <article class="card">
-          <h3>تصميم الشهادات</h3>
-          <ul><li>شهادات احترافية</li><li>تصاميم لمختلف المجالات</li></ul>
-        </article>
-        <article class="card">
-          <h3>تطوير المواقع</h3>
-          <ul><li>مواقع إخبارية وإدارية</li><li>مواقع المدارس والمؤسسات</li><li>صفحات تسجيل دخول الطلاب</li></ul>
-        </article>
-        <article class="card">
-          <h3>برمجة التطبيقات</h3>
-          <ul><li>تطبيقات Android</li><li>تطبيقات الدواوين</li><li>تطبيقات حسب الطلب</li></ul>
-        </article>
-        <article class="card">
-          <h3>تحليل البيانات</h3>
-          <ul><li>تحليل البيانات والإحصائيات</li><li>إعداد التقارير والرسوم البيانية</li></ul>
-        </article>
-        <article class="card">
-          <h3>إنشاء الجداول</h3>
-          <ul><li>جداول ذكية ومتطورة</li><li>تنظيم الأعمال بسهولة</li></ul>
-        </article>
-        <article class="card">
-          <h3>الحماية البرمجية</h3>
-          <ul><li>حماية المواقع والأنظمة</li><li>المساعدة في معالجة الثغرات</li></ul>
-        </article>
-        <article class="card">
-          <h3>خدمات البريد الإلكتروني</h3>
-          <ul><li>إعداد البريد وحمايته</li><li>حل مشكلات البريد</li><li>المساعدة في استعادة الحسابات</li></ul>
-        </article>
-      </div>
-    </section>
+    <div class="services-grid">
 
-    <section class="content wrap" id="about">
-      <div class="why">
-        <h2>لماذا تختار بحرأمة؟</h2>
+      <article class="service-card">
+        <div class="service-icon">🎨</div>
+        <h3>تصميم الجرافيك</h3>
         <ul>
-          <li>خبرة واسعة في البرمجة والأمن السيبراني.</li>
-          <li>حلول مخصصة تناسب احتياجاتك.</li>
-          <li>دعم فني ومتابعة مستمرة.</li>
-          <li>الاهتمام بجودة العمل وملاءمة الأسعار.</li>
-          <li>الاهتمام بأمن المعلومات وحماية الخصوصية.</li>
+          <li>تصميم الشعارات والبوسترات</li>
+          <li>تصميم الهويات البصرية</li>
+          <li>تصميم الشهادات الاحترافية</li>
         </ul>
-      </div>
-    </section>
+      </article>
 
-    <section class="content wrap contact" id="contact">
-      <h2 class="section-title">للطلب والاستفسار</h2>
-      <p>تواصل معنا لمناقشة مشروعك أو الاستفسار عن إحدى الخدمات.</p>
+      <article class="service-card">
+        <div class="service-icon">🌐</div>
+        <h3>تطوير المواقع</h3>
+        <ul>
+          <li>مواقع إخبارية وإدارية</li>
+          <li>مواقع المدارس والمؤسسات</li>
+          <li>صفحات تسجيل دخول الطلاب</li>
+        </ul>
+      </article>
+
+      <article class="service-card">
+        <div class="service-icon">📱</div>
+        <h3>برمجة التطبيقات</h3>
+        <ul>
+          <li>تطبيقات Android</li>
+          <li>تطبيقات الدواوين</li>
+          <li>تطبيقات حسب الطلب</li>
+        </ul>
+      </article>
+
+      <article class="service-card">
+        <div class="service-icon">📊</div>
+        <h3>تحليل البيانات</h3>
+        <ul>
+          <li>تحليل البيانات والإحصائيات</li>
+          <li>إعداد التقارير</li>
+          <li>الرسوم البيانية</li>
+        </ul>
+      </article>
+
+      <article class="service-card">
+        <div class="service-icon">📋</div>
+        <h3>إنشاء الجداول</h3>
+        <ul>
+          <li>جداول ذكية ومتطورة</li>
+          <li>تنظيم الأعمال بسهولة</li>
+        </ul>
+      </article>
+
+      <article class="service-card">
+        <div class="service-icon">🛡️</div>
+        <h3>الحماية البرمجية</h3>
+        <ul>
+          <li>حماية المواقع والأنظمة</li>
+          <li>المساعدة في معالجة الثغرات</li>
+        </ul>
+      </article>
+
+      <article class="service-card">
+        <div class="service-icon">✉️</div>
+        <h3>خدمات البريد الإلكتروني</h3>
+        <ul>
+          <li>إعداد البريد وحمايته</li>
+          <li>حل مشكلات البريد</li>
+          <li>المساعدة في استعادة الحسابات</li>
+        </ul>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="section container" id="about">
+    <div class="about-box">
+      <h2>لماذا تختار بحرأمة؟</h2>
+      <p>نسعى إلى تقديم حلول تقنية تراعي احتياجات العملاء وتهتم بجودة العمل وأمن المعلومات.</p>
+
+      <div class="about-grid">
+        <div class="about-item">💡 حلول مخصصة تناسب احتياجاتك.</div>
+        <div class="about-item">💻 اهتمام بالبرمجة والأمن السيبراني.</div>
+        <div class="about-item">🤝 دعم فني ومتابعة للعمل.</div>
+        <div class="about-item">⭐ الاهتمام بالجودة وملاءمة الأسعار.</div>
+        <div class="about-item">🔐 الاهتمام بأمن المعلومات والخصوصية.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section container" id="privacy">
+    <div class="privacy-box">
+      <h2>الأمان والخصوصية</h2>
+      <p>
+        نولي أمن المعلومات والخصوصية اهتمامًا في تقديم الخدمات التقنية،
+        ونسعى إلى مراعاة المبادئ التالية:
+      </p>
+      <ul>
+        <li>الاهتمام بسرية بيانات العملاء.</li>
+        <li>مراعاة حماية المواقع والأنظمة.</li>
+        <li>التعامل المسؤول مع المعلومات والحسابات.</li>
+        <li>المساعدة في معالجة المشكلات البرمجية.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section contact-section" id="contact">
+    <div class="container">
+      <div class="section-heading">
+        <h2>للطلب والاستفسار</h2>
+        <p>تواصل معنا لمناقشة مشروعك أو الاستفسار عن إحدى الخدمات.</p>
+      </div>
+
       <div class="contact-box">
-        <a class="contact-item" href="mailto:abmhr7035@gmail.com">✉ abmhr7035@gmail.com</a>
-        <a class="contact-item" href="https://wa.me/23590816948" target="_blank" rel="noopener">WhatsApp: 90 81 69 48</a>
-        <a class="contact-item" href="tel:+23590816948">اتصال: 90 81 69 48</a>
-      </div>
-    </section>
-  </main>
+        <a class="contact-item" href="mailto:abmhr7035@gmail.com">
+          ✉️ البريد الإلكتروني<br>
+          abmhr7035@gmail.com
+        </a>
 
-  <footer>
-    <strong>بحرأمة</strong> — شريكك التقني الموثوق
-    <div>البرمجة والتطوير ★ التطبيقات والمواقع ★ الأمن السيبراني ★ التصميم والإبداع</div>
-  </footer>
+        <a class="contact-item" href="https://wa.me/23590816948"
+           target="_blank" rel="noopener noreferrer">
+          💬 WhatsApp<br>
+          90 81 69 48
+        </a>
+
+        <a class="contact-item" href="tel:+23590816948">
+          📞 اتصال مباشر<br>
+          90 81 69 48
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="slogan container">
+    <h2>فلسفة بحرأمة</h2>
+    <p>الحرف أصل، والرقم ترجمة، والمعنى ثمرة.</p>
+  </section>
+
+</main>
+
+<footer>
+  <strong>بحرأمة</strong>
+  <p>شريكك التقني الموثوق</p>
+  <div class="footer-services">
+    البرمجة والتطوير ★ التطبيقات والمواقع ★ الأمن السيبراني ★ التصميم والإبداع
+  </div>
+  <p>© بحرأمة - جميع الحقوق محفوظة</p>
+</footer>
+
 </body>
 </html>
